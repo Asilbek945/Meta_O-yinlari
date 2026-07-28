@@ -39,6 +39,26 @@
         <span id="sett-theme">Rejim:</span>
         <button class="theme-btn" onclick="toggleTheme()" id="theme-btn">Tun</button>
       </div>
+      <div class="setting-item">
+        <span id="sett-fontsize">Shrift o'lchami:</span>
+        <select id="fontsize-select" onchange="changeFontSize(this.value)">
+          <option value="small">Kichik</option>
+          <option value="medium" selected>O'rta</option>
+          <option value="large">Katta</option>
+        </select>
+      </div>
+      <div class="setting-item">
+        <span id="sett-sound">Ovoz effektlari:</span>
+        <button class="theme-btn" onclick="toggleSound()" id="sound-btn">Yoqilgan</button>
+      </div>
+      <div class="setting-item">
+        <span id="sett-anim">Animatsiyalar:</span>
+        <button class="theme-btn" onclick="toggleAnimations()" id="anim-btn">Yoqilgan</button>
+      </div>
+      <div class="setting-item">
+        <span id="sett-reset">Sozlamalarni asl holatga qaytarish:</span>
+        <button class="reset-btn" onclick="resetSettings()" id="reset-btn">Tiklash</button>
+      </div>
     </div>
   </main>
 

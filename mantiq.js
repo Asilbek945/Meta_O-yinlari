@@ -12,7 +12,9 @@ const gamesData = [
   { id: "7", title: "Speed Racer", genre: "7. Poyga", icon: "🏎" },
   { id: "8", title: "Magic Puzzle", genre: "8. Pazllar", icon: "🧩" },
   { id: "9", title: "Shadow House", genre: "9. Qo'rqinchli (Horror)", icon: "👻" },
-  { id: "10", title: "Wild Survival", genre: "10. Survival (Omon qolish)", icon: "🏕" }
+  { id: "10", title: "Wild Survival", genre: "10. Survival (Omon qolish)", icon: "🏕" },
+  { id: "11", title: "Versus Arena", genre: "11. Ikki kishilik", icon: "🥊" },
+  { id: "12", title: "Toy World", genre: "12. Bolalar uchun", icon: "🧸" }
 ];
 
 // O'yinlar va Qidiruv ekranga chiqarish
@@ -26,13 +28,13 @@ function renderGames() {
   container.innerHTML = '';
 
   const filtered = gamesData.filter(game => {
-    const matchGenre = (selectVal === 'all')  (game.id === selectVal);
+    const matchGenre = (selectVal === 'all') || (game.id === selectVal);
     const matchSearch = game.title.toLowerCase().includes(searchVal);
     return matchGenre && matchSearch;
   });
 
   if (filtered.length === 0) {
-    const currentLang = localStorage.getItem('selectedLang')  'uz';
+    const currentLang = localStorage.getItem('selectedLang') || 'uz';
     const noResultMsg = {
       uz: "Kechirasiz, siz qidirgan o'yin topilmadi 😕",
       ru: "К сожалению, запрашиваемая игра не найдена 😕",
@@ -57,6 +59,9 @@ function renderGames() {
         <h3>${game.title}</h3>
       </div>
     `;
+    card.addEventListener('click', () => {
+      window.location.href = './Games/O' + game.id + '.html';
+    });
     container.appendChild(card);
   });
 }
@@ -65,11 +70,21 @@ function filterGames() {
   renderGames();
 }
 
+// Janr tanlanganda tegishli o'yin sahifasiga o'tish
+function goToGenre(selectEl) {
+  const selectedOption = selectEl.options[selectEl.selectedIndex];
+  const href = selectedOption.getAttribute('data-href');
+  if (href) {
+    window.location.href = href;
+  }
+}
+
 // Tun va Kun rejimi
 function toggleTheme() {
   const isDark = document.body.classList.toggle('dark-theme');
   localStorage.setItem('theme', isDark ? 'dark' : 'light');
   updateThemeButton();
+  playClickSound();
 }
 
 function updateThemeButton() {
@@ -90,6 +105,104 @@ function initTheme() {
   }
   updateThemeButton();
 }
+
+// ===== Ovoz effektlari =====
+function playClickSound() {
+  const enabled = localStorage.getItem('soundEnabled') !== 'false';
+  if (!enabled) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.type = 'sine';
+    osc.frequency.value = 700;
+    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.15);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.15);
+  } catch (e) {
+    // Brauzer AudioContext'ni qo'llab-quvvatlamasa, jim o'tkazamiz
+  }
+}
+
+function toggleSound() {
+  const enabled = localStorage.getItem('soundEnabled') !== 'false';
+  const newVal = !enabled;
+  localStorage.setItem('soundEnabled', newVal);
+  updateSoundButton();
+  if (newVal) playClickSound();
+}
+
+function updateSoundButton() {
+  const btn = document.getElementById('sound-btn');
+  if (!btn) return;
+  const enabled = localStorage.getItem('soundEnabled') !== 'false';
+  btn.innerText = enabled ? "Yoqilgan" : "O'chirilgan";
+}
+
+// ===== Shrift o'lchami =====
+function changeFontSize(size) {
+  localStorage.setItem('fontSize', size);
+  applyFontSize(size);
+}
+
+function applyFontSize(size) {
+  document.documentElement.classList.remove('font-small', 'font-large');
+  if (size === 'small') document.documentElement.classList.add('font-small');
+  if (size === 'large') document.documentElement.classList.add('font-large');
+
+  const fsSelect = document.getElementById('fontsize-select');
+  if (fsSelect) fsSelect.value = size;
+}
+
+function initFontSize() {
+  const size = localStorage.getItem('fontSize') || 'medium';
+  applyFontSize(size);
+}
+
+// ===== Animatsiyalarni yoqish/o'chirish =====
+function toggleAnimations() {
+  const enabled = localStorage.getItem('animationsEnabled') !== 'false';
+  const newVal = !enabled;
+  localStorage.setItem('animationsEnabled', newVal);
+  applyAnimations(newVal);
+  updateAnimButton();
+  playClickSound();
+}
+
+function applyAnimations(enabled) {
+  document.body.classList.toggle('no-animations', !enabled);
+}
+
+function updateAnimButton() {
+  const btn = document.getElementById('anim-btn');
+  if (!btn) return;
+  const enabled = localStorage.getItem('animationsEnabled') !== 'false';
+  btn.innerText = enabled ? "Yoqilgan" : "O'chirilgan";
+}
+
+function initAnimations() {
+  const enabled = localStorage.getItem('animationsEnabled') !== 'false';
+  applyAnimations(enabled);
+  updateAnimButton();
+}
+
+// ===== Sozlamalarni asl holatga qaytarish =====
+function resetSettings() {
+  const ok = confirm("Barcha sozlamalar (til, rejim, shrift, ovoz, animatsiya) asl holatiga qaytariladi. Davom etasizmi?");
+  if (!ok) return;
+
+  localStorage.removeItem('theme');
+  localStorage.removeItem('selectedLang');
+  localStorage.removeItem('fontSize');
+  localStorage.removeItem('soundEnabled');
+  localStorage.removeItem('animationsEnabled');
+
+  location.reload();
+}
+
 // Lug'at va Tillarni almashtirish
 const translations = {
   uz: {
@@ -105,6 +218,10 @@ const translations = {
     settTitle: "Sozlamalar",
     settLang: "Tilni o'zgartirish:",
     settTheme: "Rejim:",
+    settFontsize: "Shrift o'lchami:",
+    settSound: "Ovoz effektlari:",
+    settAnim: "Animatsiyalar:",
+    settReset: "Sozlamalarni asl holatga qaytarish:",
     profAge: "Yoshi (2026)",
     profGames: "Qo'shgan o'yinlari"
   },
@@ -121,6 +238,10 @@ const translations = {
     settTitle: "Настройки",
     settLang: "Изменить язык:",
     settTheme: "Режим:",
+    settFontsize: "Размер шрифта:",
+    settSound: "Звуковые эффекты:",
+    settAnim: "Анимации:",
+    settReset: "Сбросить настройки:",
     profAge: "Возраст (2026)",
     profGames: "Добавленные игры"
   },
@@ -137,6 +258,10 @@ const translations = {
     settTitle: "Settings",
     settLang: "Change language:",
     settTheme: "Mode:",
+    settFontsize: "Font size:",
+    settSound: "Sound effects:",
+    settAnim: "Animations:",
+    settReset: "Reset settings:",
     profAge: "Age (2026)",
     profGames: "Added games"
   }
@@ -144,7 +269,7 @@ const translations = {
 
 function changeLanguage(lang) {
   localStorage.setItem('selectedLang', lang);
-  const t = translations[lang]  translations['uz'];
+  const t = translations[lang] || translations['uz'];
 
   if (document.getElementById('txt-subtitle')) document.getElementById('txt-subtitle').innerText = t.subtitle;
   if (document.getElementById('nav-home')) document.getElementById('nav-home').innerText = t.home;
@@ -158,6 +283,10 @@ function changeLanguage(lang) {
   if (document.getElementById('sett-title')) document.getElementById('sett-title').innerText = t.settTitle;
   if (document.getElementById('sett-lang')) document.getElementById('sett-lang').innerText = t.settLang;
   if (document.getElementById('sett-theme')) document.getElementById('sett-theme').innerText = t.settTheme;
+  if (document.getElementById('sett-fontsize')) document.getElementById('sett-fontsize').innerText = t.settFontsize;
+  if (document.getElementById('sett-sound')) document.getElementById('sett-sound').innerText = t.settSound;
+  if (document.getElementById('sett-anim')) document.getElementById('sett-anim').innerText = t.settAnim;
+  if (document.getElementById('sett-reset')) document.getElementById('sett-reset').innerText = t.settReset;
   if (document.getElementById('prof-age')) document.getElementById('prof-age').innerText = t.profAge;
   if (document.getElementById('prof-games')) document.getElementById('prof-games').innerText = t.profGames;
 
@@ -167,8 +296,11 @@ function changeLanguage(lang) {
 // Boshlang'ich yuklash
 window.addEventListener('DOMContentLoaded', () => {
   initTheme();
+  initFontSize();
+  initAnimations();
+  updateSoundButton();
   
-  const currentLang = localStorage.getItem('selectedLang')  'uz';
+  const currentLang = localStorage.getItem('selectedLang') || 'uz';
   const langSelect = document.getElementById('lang-select');
   if (langSelect) {
     langSelect.value = currentLang;

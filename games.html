@@ -32,18 +32,20 @@
       <!-- Janr bo'yicha filter -->
       <div>
         <label for="genre-select" id="lbl-filter">Janrni tanlang:</label>
-        <select id="genre-select" onchange="filterGames()">
-          <option value="all">Barchasi</option>
-          <option value="1">1. Strategik</option>
-          <option value="2">2. Sarguzasht (2 kishilik)</option>
-          <option value="3">3. Mantiqiy o'yinlar</option>
-          <option value="4">4. Aqlni charxlaydigan</option>
-          <option value="5">5. Doska o'yinlari</option>
-          <option value="6">6. Sport (Mini Football)</option>
-          <option value="7">7. Poyga</option>
-          <option value="8">8. Pazllar</option>
-          <option value="9">9. Qo'rqinchli (Horror)</option>
-          <option value="10">10. Survival (Omon qolish)</option>
+        <select id="genre-select" onchange="goToGenre(this)">
+          <option value="all" data-href="./Games/Barchasi.html">Barchasi</option>
+          <option value="1" data-href="./Games/O1.html">1. Strategik</option>
+          <option value="2" data-href="./Games/O2.html">2. Sarguzasht (2 kishilik)</option>
+          <option value="3" data-href="./Games/O3.html">3. Mantiqiy o'yinlar</option>
+          <option value="4" data-href="./Games/O4.html">4. Aqlni charxlaydigan</option>
+          <option value="5" data-href="./Games/O5.html">5. Doska o'yinlari</option>
+          <option value="6" data-href="./Games/O6.html">6. Sport (Mini Football)</option>
+          <option value="7" data-href="./Games/O7.html">7. Poyga</option>
+          <option value="8" data-href="./Games/O8.html">8. Pazllar</option>
+          <option value="9" data-href="./Games/O9.html">9. Qo'rqinchli (Horror)</option>
+          <option value="10" data-href="./Games/O10.html">10. Survival (Omon qolish)</option>
+          <option value="11" data-href="./Games/O11.html">11. Ikki kishilik</option>
+          <option value="12" data-href="./Games/O12.html">12. Bolalar uchun</option>
         </select>
       </div>
     </div>

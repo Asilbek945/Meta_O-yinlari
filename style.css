@@ -20,6 +20,15 @@ body.dark-theme {
   --border-color: rgba(255, 255, 255, 0.1);
 }
 
+/* Shrift o'lchami sozlamalari (standart/o'rta = 16px, hech qanday klass qo'shilmaydi) */
+html.font-small {
+  font-size: 14px;
+}
+
+html.font-large {
+  font-size: 19px;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -299,4 +308,29 @@ footer p {
 footer .contact {
   font-weight: bold;
   color: var(--accent-color);
+}
+
+/* Sozlamalarni asl holatga qaytarish tugmasi */
+.reset-btn {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.reset-btn:hover {
+  background: #dc2626;
+}
+
+/* Animatsiyalar o'chirilganda: sayt bo'ylab barcha transition/animation'larni o'chiradi */
+body.no-animations,
+body.no-animations *,
+body.no-animations *::before,
+body.no-animations *::after {
+  animation: none !important;
+  transition: none !important;
 }
