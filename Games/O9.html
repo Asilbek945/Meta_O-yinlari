@@ -1,0 +1,74 @@
+<!-- Games/O9.html -->
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meta Games - Shadow House</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo-container">
+      <div class="logo-img">M</div>
+      <div class="logo-text">
+        <h1>Meta Games</h1>
+        <span id="txt-subtitle">Meta IT school o'quvchilari tomonidan yasaldi</span>
+      </div>
+    </div>
+    <nav>
+      <a href="../index.html" class="nav-link" id="nav-home">Bosh sahifa</a>
+      <a href="../games.html" class="nav-link active" id="nav-games">O'yinlar</a>
+      <a href="../setting.html" class="nav-link" id="nav-settings">Sozlamalar</a>
+      <a href="../profil.html" class="nav-link" id="nav-profile">Profil</a>
+    </nav>
+  </header>
+
+  <main>
+    <a href="../games.html" class="back-link">← O'yinlarga qaytish</a>
+
+    <section class="game-hero">
+      <div class="game-hero-icon" style="background: linear-gradient(135deg, #18181b, #7f1d1d);">👻</div>
+      <div class="game-hero-info">
+        <span class="game-tag">9. Qo'rqinchli (Horror)</span>
+        <h2>Shadow House</h2>
+        <p>Qorong'i, sirli uyda yashiringan topishmoqlarni yeching. Har bir xona yangi qo'rquv va syurpriz bilan kutmoqda — yuragingiz mahkam bo'lsin!</p>
+        <div class="game-stats-row">
+          <span class="stat-pill">🎯 Qiyinlik: Yuqori</span>
+          <span class="stat-pill">👤 O'yinchilar: 1 kishi</span>
+          <span class="stat-pill">ℹ️ Tavsiya etilgan yosh: 13+</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="game-play-card">
+      <div class="game-play-header">
+        <h3>🎮 Demo: Tezkor Reaksiya sinovi</h3>
+        <div class="game-stats-live">
+          <span>⏱ <span id="timer">20</span>s</span>
+          <span>⭐ <span id="score">0</span></span>
+        </div>
+      </div>
+      <div class="game-arena" id="arena">
+        <button class="start-btn" onclick="startClickGame('👻','#18181b','#7f1d1d')">▶️ Boshlash</button>
+      </div>
+      <p class="game-hint">Paydo bo'lgan 👻 belgisini tezroq bosing — 20 soniyada eng ko'p ball to'plang!</p>
+    </section>
+
+    <nav class="games-nav-footer">
+      <a href="./O8.html">← Magic Puzzle</a>
+      <a href="./Barchasi.html" class="all-link">Barcha o'yinlar</a>
+      <a href="./O10.html">Wild Survival →</a>
+    </nav>
+  </main>
+
+  <footer>
+    <p>Meta IT school o'quvchilari</p>
+    <p class="contact">Biz bilan bog'laning: ☎️ +998 (94) 154 44-88</p>
+    <p>Biz o'quvchilar: Backend №12 guruhning faol o'quvchilari</p>
+  </footer>
+
+  <script src="../mantiq.js"></script>
+</body>
+</html>

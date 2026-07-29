@@ -293,6 +293,71 @@ function changeLanguage(lang) {
   renderGames();
 }
 
+// ===== O'yin sahifalari uchun umumiy mini-o'yin dvigateli (Games/O*.html) =====
+// Har bir o'yin sahifasi shu bitta funksiyani chaqiradi, faqat ikonka va rang beriladi.
+let _gameTickInterval = null;
+let _gameSpawnInterval = null;
+
+function startClickGame(icon, colorFrom, colorTo) {
+  const arena = document.getElementById('arena');
+  const timerEl = document.getElementById('timer');
+  const scoreEl = document.getElementById('score');
+  if (!arena || !timerEl || !scoreEl) return;
+
+  clearInterval(_gameTickInterval);
+  clearInterval(_gameSpawnInterval);
+
+  let timeLeft = 20;
+  let score = 0;
+  timerEl.innerText = timeLeft;
+  scoreEl.innerText = score;
+  arena.innerHTML = '';
+  arena.style.background = `linear-gradient(135deg, ${colorFrom}22, ${colorTo}22)`;
+
+  function spawnTarget() {
+    const old = arena.querySelector('.game-target');
+    if (old) old.remove();
+    const target = document.createElement('div');
+    target.className = 'game-target';
+    target.innerText = icon;
+    target.style.left = 'calc(' + (Math.random() * 82) + '% )';
+    target.style.top = 'calc(' + (Math.random() * 72) + '% )';
+    target.style.background = `linear-gradient(135deg, ${colorFrom}, ${colorTo})`;
+    target.addEventListener('click', () => {
+      score++;
+      scoreEl.innerText = score;
+      playClickSound();
+      spawnTarget();
+    });
+    arena.appendChild(target);
+  }
+
+  spawnTarget();
+  _gameSpawnInterval = setInterval(spawnTarget, 1400);
+
+  _gameTickInterval = setInterval(() => {
+    timeLeft--;
+    timerEl.innerText = timeLeft;
+    if (timeLeft <= 0) {
+      clearInterval(_gameTickInterval);
+      clearInterval(_gameSpawnInterval);
+      const currentLang = localStorage.getItem('selectedLang') || 'uz';
+      const resultText = {
+        uz: { title: "🏁 O'yin tugadi!", score: "Sizning natijangiz:", ta: "ta", retry: "🔄 Qayta urinish" },
+        ru: { title: "🏁 Игра окончена!", score: "Ваш результат:", ta: "", retry: "🔄 Попробовать снова" },
+        en: { title: "🏁 Game over!", score: "Your score:", ta: "", retry: "🔄 Try again" }
+      };
+      const t = resultText[currentLang] || resultText.uz;
+      arena.innerHTML = `
+        <div class="game-over">
+          <h3>${t.title}</h3>
+          <p>${t.score} <strong>${score}</strong> ${t.ta}</p>
+          <button class="start-btn" onclick="startClickGame('${icon}','${colorFrom}','${colorTo}')">${t.retry}</button>
+        </div>`;
+    }
+  }, 1000);
+}
+
 // Boshlang'ich yuklash
 window.addEventListener('DOMContentLoaded', () => {
   initTheme();

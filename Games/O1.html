@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meta Games - Empire Clash (O1)</title>
+  
+  <link rel="stylesheet" href="../style.css">
+
+  <style>
+    /* O'yin sahifasi uchun maxsus va qulay stillar */
+    .game-page-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    /* 1. O'yin haqida ma'lumot bo'limi */
+    .game-about-box {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      border: 1px solid var(--border-color);
+    }
+
+    .game-about-box h2 {
+      color: var(--accent-color);
+      margin-bottom: 0.8rem;
+      font-size: 1.8rem;
+    }
+
+    .game-about-box p {
+      line-height: 1.6;
+      color: var(--text-color);
+      opacity: 0.9;
+    }
+
+    /* 2. Siz yaratgan o'yinlar bo'limi */
+    .my-games-section {
+      margin-top: 2rem;
+    }
+
+    .my-games-section h3 {
+      margin-bottom: 1rem;
+      font-size: 1.4rem;
+      color: var(--text-color);
+    }
+
+    /* O'yin kartochkasi (Box) */
+    .my-game-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--card-bg);
+      border: 2px solid var(--accent-color);
+      border-radius: 16px;
+      padding: 1.5rem;
+      width: 100%;
+      max-width: 320px;
+      text-decoration: none;
+      color: var(--text-color);
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+    }
+
+    .my-game-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 25px rgba(79, 70, 229, 0.3);
+    }
+
+    /* O'yin rasmi joylashadigan konteyner */
+    .my-game-img-holder {
+      width: 100%;
+      height: 180px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .my-game-img-holder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .my-game-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .my-game-btn-text {
+      background: var(--accent-color);
+      color: #ffffff;
+      padding: 0.5rem 1.2rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-container">
+      <div class="logo-img">M</div>
+      <div class="logo-text">
+        <h1>Meta Games</h1>
+        <span id="txt-subtitle">Meta IT school o'quvchilari tomonidan yasaldi</span>
+      </div>
+    </div>
+    <nav>
+      <a href="../index.html" class="nav-link" id="nav-home">Bosh sahifa</a>
+      <a href="../games.html" class="nav-link active" id="nav-games">O'yinlar</a>
+      <a href="../setting.html" class="nav-link" id="nav-settings">Sozlamalar</a>
+      <a href="../profil.html" class="nav-link" id="nav-profile">Profil</a>
+    </nav>
+  </header>
+
+  <main class="game-page-container">
+    
+    <a href="../games.html" style="display: inline-block; margin-bottom: 1rem; color: var(--accent-color); text-decoration: none; font-weight: 600;">
+      ← Barcha o'yinlarga qaytish
+    </a>
+
+    <section class="game-about-box">
+      <h2>🏰 1. Empire Clash (Strategik O'yin)</h2>
+      <p>
+        <strong>O'yin haqida:</strong> Empire Clash — bu o'z imperiyangizni qurish, harbiy resurslarni to'g'ri taqsimlash va raqib qal'alarini zabt etishga qaratilgan mantiqiy-strategik o'yin. Har bir chiqargan qaroringiz saltanatingiz taqdirini hal qiladi!
+      </p>
+    </section>
+
+    <section class="my-games-section">
+      <h3>🎮 Men yaratgan o'yin:</h3>
+
+      <a href="https://sizning-oyingiz-linki.uz" target="_blank" class="my-game-card">
+        
+        <div class="my-game-img-holder">
+          <img src="https://via.placeholder.com/300x180/4f46e5/ffffff?text=O%27yin+Rasmi" alt="Mening O'yinim Rasmi">
+        </div>
+
+        <div class="my-game-title">
+          Mening Strategik O'yinim (Empire Clash)
+        </div>
+
+        <div class="my-game-btn-text">
+          🚀 O'yinga kirish
+        </div>
+
+      </a>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Meta IT school o'quvchilari</p>
+    <p class="contact">Biz bilan bog'laning: ☎️ +998 (94) 154 44-88</p>
+  </footer>
+
+  <script src="../mantiq.js"></script>
+</body>
+</html>

@@ -26,10 +26,8 @@
 
   <main>
     <div class="filter-container" style="flex-wrap: wrap; gap: 1rem;">
-      <!-- Qidiruv Inputsiz -->
       <input type="text" id="search-input" oninput="filterGames()" placeholder="O'yin nomini qidiring..." style="background: var(--bg-color); color: var(--text-color); border: 1px solid var(--accent-color); padding: 0.6rem 1rem; border-radius: 8px; outline: none; font-size: 1rem; flex: 1; min-width: 200px;">
-      
-      <!-- Janr bo'yicha filter -->
+
       <div>
         <label for="genre-select" id="lbl-filter">Janrni tanlang:</label>
         <select id="genre-select" onchange="goToGenre(this)">
@@ -50,7 +48,6 @@
       </div>
     </div>
 
-    <!-- O'yinlar kartochkasi -->
     <div class="games-grid" id="games-container"></div>
   </main>
 

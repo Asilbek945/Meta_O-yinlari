@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meta Games - Barcha o'yinlar</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo-container">
+      <div class="logo-img">M</div>
+      <div class="logo-text">
+        <h1>Meta Games</h1>
+        <span id="txt-subtitle">Meta IT school o'quvchilari tomonidan yasaldi</span>
+      </div>
+    </div>
+    <nav>
+      <a href="../index.html" class="nav-link" id="nav-home">Bosh sahifa</a>
+      <a href="../games.html" class="nav-link active" id="nav-games">O'yinlar</a>
+      <a href="../setting.html" class="nav-link" id="nav-settings">Sozlamalar</a>
+      <a href="../profil.html" class="nav-link" id="nav-profile">Profil</a>
+    </nav>
+  </header>
+
+  <main>
+    <a href="../games.html" class="back-link">← Orqaga</a>
+
+    <section class="hero" style="margin-bottom: 2rem;">
+      <h2>🎮 Barcha o'yinlar</h2>
+      <p>Meta Games to'plamidagi barcha 12 ta o'yin shu yerda — o'zingizga yoqqanini tanlang va o'ynashni boshlang.</p>
+    </section>
+
+    <div class="filter-container">
+      <input type="text" id="all-search" oninput="filterAllGames()" placeholder="O'yin nomini qidiring..." style="background: var(--bg-color); color: var(--text-color); border: 1px solid var(--accent-color); padding: 0.6rem 1rem; border-radius: 8px; outline: none; font-size: 1rem; width: 100%;">
+    </div>
+
+    <div class="games-grid" id="all-games-grid">
+      <a href="./O1.html" class="game-card" style="text-decoration:none; display:block;">
+        <div class="game-img" style="background: linear-gradient(45deg, #4f46e5, #7c3aed);">🏰</div>
+        <div class="game-info"><span class="game-tag">1. Strategik</span><h3>Empire Clash</h3></div>
+      </a>
+      <a href="./O2.html" class="game-card" style="text-decoration:none; display:block;">
+        <div class="game-img" style="background: linear-gradient(45deg, #059669, #10b981);">⚔️</div>
+        <div class="game-info"><span class="game-tag">2. Sarguzasht (2 kishilik)</span><h3>Duo Quest</h3></div>
+      </a>
+      <a href="./O3.html" class="game-card" style="text-decoration:none; display:block;">
+        <div class="game-img" style="background: linear-gradient(45deg, #0891b2, #06b6d4);">🧩</div>
+        <div class="game-info"><span class="game-tag">3. Mantiqiy o'yinlar</span><h3>Mind Maze</h3></div>
+      </a>
+      <a href="./O4.html" class="game-card" style="text-decoration:none; display:block;">
+        <div class="game-img" style="background: linear-gradient(45deg, #d97706, #f59e0b);">💡</div>
+        <div class="game-info"><span class="game-tag">4. Aqlni charxlaydigan</span><h3>Brain Sharper</h3></div>
+      </a>
+      <a href="./O5.html" class="game-card" style="text-decoration:none; display:block;">
+        <div class="game-img" style="background: linear-gradient(45deg, #334155, #64748b);">♟</div>
+        <div class="game-info"><span class="game-tag">5. Doska o'yinlari</span><h3>Chess Master</h3></div>
+      </a>
+      <a href="./O6.html" class="game-card" style="text-decoration:none; display:block;">
+        <div class="game-img" style="background: linear-gradient(45deg, #16a34a, #22c55e);">⚽️</div>
+        <div class="game-info"><span class="game-tag">6. Sport (Mini Football)</span><h3>Mini Football 3D</h3></div>
+      </a>
+      <a href="./O7.html" class="game-card" style="text-decoration:none; display:block;">
+        <div class="game-img" style="background: linear-gradient(45deg, #dc2626, #ef4444);">🏎</div>
+        <div class="game-info"><span class="game-tag">7. Poyga</span><h3>Speed Racer</h3></div>
+      </a>
+      <a href="./O8.html" class="game-card" style="text-decoration:none; display:block;">
+        <div class="game-img" style="background: linear-gradient(45deg, #9333ea, #c026d3);">🧩</div>
+        <div class="game-info"><span class="game-tag">8. Pazllar</span><h3>Magic Puzzle</h3></div>
+      </a>
+      <a href="./O9.html" class="game-card" style="text-decoration:none; display:block;">
+        <div class="game-img" style="background: linear-gradient(45deg, #18181b, #7f1d1d);">👻</div>
+        <div class="game-info"><span class="game-tag">9. Qo'rqinchli (Horror)</span><h3>Shadow House</h3></div>
+      </a>
+      <a href="./O10.html" class="game-card" style="text-decoration:none; display:block;">
+        <div class="game-img" style="background: linear-gradient(45deg, #65a30d, #4d7c0f);">🏕</div>
+        <div class="game-info"><span class="game-tag">10. Survival (Omon qolish)</span><h3>Wild Survival</h3></div>
+      </a>
+      <a href="./O11.html" class="game-card" style="text-decoration:none; display:block;">
+        <div class="game-img" style="background: linear-gradient(45deg, #ea580c, #f97316);">🥊</div>
+        <div class="game-info"><span class="game-tag">11. Ikki kishilik</span><h3>Versus Arena</h3></div>
+      </a>
+      <a href="./O12.html" class="game-card" style="text-decoration:none; display:block;">
+        <div class="game-img" style="background: linear-gradient(45deg, #ec4899, #f472b6);">🧸</div>
+        <div class="game-info"><span class="game-tag">12. Bolalar uchun</span><h3>Toy World</h3></div>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <p>Meta IT school o'quvchilari</p>
+    <p class="contact">Biz bilan bog'laning: ☎️ +998 (94) 154 44-88</p>
+    <p>Biz o'quvchilar: Backend №12 guruhning faol o'quvchilari</p>
+  </footer>
+
+  <script src="../mantiq.js"></script>
+  <script>
+    function filterAllGames() {
+      const q = document.getElementById('all-search').value.toLowerCase().trim();
+      document.querySelectorAll('#all-games-grid .game-card').forEach(card => {
+        const title = card.querySelector('h3').innerText.toLowerCase();
+        card.style.display = title.includes(q) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
